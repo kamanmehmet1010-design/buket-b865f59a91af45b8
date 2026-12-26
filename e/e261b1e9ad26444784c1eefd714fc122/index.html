@@ -3,684 +3,181 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#150b1d">
+  <meta name="theme-color" content="#08080c">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="description" content="Senin için açan, kalplerle dolu küçük bir sürpriz.">
+  <meta name="description" content="Senin için karakterlerle çizilen, dönen bir çiçek buketi.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>E — Senin İçin</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff8fb4' d='M32 56C23 48 5 36 5 20 5 3 26-2 32 13 38-2 59 3 59 20 59 36 41 48 32 56Z'/%3E%3C/svg%3E">
   <style>
-    :root { color-scheme: dark; --cream: #fff3ed; --pink: #ff9abb; }
-    * { box-sizing: border-box; }
-    html { min-height: 100%; background: #150b1d; }
-    body {
-      margin: 0;
-      min-width: 280px;
-      min-height: 100vh;
-      min-height: 100svh;
-      overflow-x: hidden;
-      color: var(--cream);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background:
-        radial-gradient(ellipse at 50% 42%, rgba(130, 48, 91, .25), transparent 58%),
-        radial-gradient(ellipse at 8% 100%, rgba(61, 73, 74, .18), transparent 42%),
-        linear-gradient(160deg, #0e0c19 0%, #1c0d21 55%, #150b1d 100%);
-      -webkit-tap-highlight-color: transparent;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: .15;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.4' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
-    }
-    .experience {
-      position: relative;
-      isolation: isolate;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
-      min-height: 100svh;
-      max-width: 680px;
-      margin: 0 auto;
-      padding: max(28px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
-    }
-    .intro { position: relative; z-index: 3; width: 100%; text-align: center; pointer-events: none; }
-    .eyebrow {
-      margin: 0 0 9px;
-      color: #d9a5b9;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: .28em;
-      text-transform: uppercase;
-    }
-    h1 {
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(30px, 8vw, 44px);
-      font-weight: 400;
-      font-style: italic;
-      line-height: 1.15;
-      letter-spacing: -.035em;
-    }
-    .intro .detail { margin: 9px 0 0; color: #bda6b7; font-size: 12px; letter-spacing: .035em; }
-    .stage {
-      position: relative;
-      width: min(100%, 490px);
-      height: min(66svh, 630px);
-      min-height: 370px;
-      margin: -4px auto -8px;
-      touch-action: manipulation;
-      cursor: pointer;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-    .scene { display: block; width: 100%; height: 100%; overflow: visible; }
-    .star {
-      position: absolute;
-      z-index: -1;
-      width: var(--size, 2px);
-      height: var(--size, 2px);
-      border-radius: 50%;
-      background: #ffe0cf;
-      opacity: .3;
-      box-shadow: 0 0 7px rgba(255, 200, 207, .4);
-      animation: twinkle var(--duration, 4s) var(--delay, 0s) ease-in-out infinite;
-      pointer-events: none;
-    }
-    .halo {
-      position: absolute;
-      left: 50%;
-      top: 44%;
-      width: min(92vw, 450px);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      background: radial-gradient(circle, rgba(255, 99, 155, .11), transparent 65%);
-      pointer-events: none;
-    }
-    .stem-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
-    .leaf { opacity: 0; transform-box: fill-box; transform-origin: var(--origin, 100% 100%); }
-    .petal-grow {
-      opacity: 0;
-      transform-box: fill-box;
-      transform-origin: 50% 100%;
-    }
-    .flower-center { opacity: 0; transform-box: fill-box; transform-origin: center; }
-    .heart-arrive { opacity: 0; transform-box: fill-box; transform-origin: center; }
-    .heart-float { transform-box: fill-box; transform-origin: center; }
-    .heart-cloud { filter: drop-shadow(0 0 8px rgba(255, 102, 161, .3)); }
-    .heart-tone-1 { fill: url(#heartPink); }
-    .heart-tone-2 { fill: url(#heartCoral); }
-    .heart-tone-3 { fill: #ffd4df; }
-    .blossom-sway { transform-origin: 250px 292px; }
-    .replay-delay { opacity: 0; }
-    .is-blooming .stem-line { animation: grow-stem 1.7s .2s cubic-bezier(.35, .1, .3, 1) forwards; }
-    .is-blooming .leaf-left { animation: leaf-open 1.15s 1.2s cubic-bezier(.16, 1, .3, 1) forwards; }
-    .is-blooming .leaf-right { animation: leaf-open 1.15s 1.55s cubic-bezier(.16, 1, .3, 1) forwards; }
-    .is-blooming .leaf-small { animation: leaf-open .9s 1.75s cubic-bezier(.16, 1, .3, 1) forwards; }
-    .is-blooming .petal-grow {
-      animation: petal-open 1.5s var(--petal-delay, 1.3s) cubic-bezier(.16, 1, .3, 1) forwards;
-    }
-    .is-blooming .inner-ring .petal-grow { animation-delay: var(--inner-petal-delay, 1.65s); }
-    .is-blooming .flower-center { animation: center-open 1.15s 2.35s cubic-bezier(.34, 1.56, .64, 1) forwards; }
-    .is-blooming .heart-arrive { animation: heart-arrive .85s var(--heart-delay, 2.25s) cubic-bezier(.16, 1, .3, 1) forwards; }
-    .is-blooming .heart-float { animation: heart-float var(--duration, 4s) var(--float-delay, 3.05s) ease-in-out infinite; }
-    .is-blooming .blossom-sway { animation: sway 6s 4.2s ease-in-out infinite; }
-    .is-blooming .replay-delay, .replay-delay.is-blooming { animation: soft-appear 1.1s 2.7s ease-out forwards; }
-    .controls { position: relative; z-index: 4; text-align: center; padding-bottom: 2px; }
-    .replay {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      min-height: 44px;
-      padding: 11px 21px;
-      border: 1px solid rgba(255, 185, 204, .22);
-      border-radius: 99px;
-      color: #f4d6df;
-      background: rgba(255, 216, 229, .045);
-      font: inherit;
-      font-size: 12px;
-      letter-spacing: .04em;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      transition: background .2s, border-color .2s, transform .2s;
-    }
-    .replay svg { width: 14px; height: 14px; fill: #eaa0bb; }
-    .replay:hover { background: rgba(255, 216, 229, .1); border-color: rgba(255, 185, 204, .4); }
-    .replay:active { transform: scale(.97); }
-    .replay:focus-visible { outline: 2px solid #ffb0ca; outline-offset: 4px; }
-    .hint { margin: 11px 0 0; color: #8f798b; font-size: 10px; letter-spacing: .055em; }
-    .control-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-    .music-toggle { gap: 7px; padding-inline: 15px; }
-    .music-toggle:disabled { opacity: .45; cursor: default; }
-    .music-toggle svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-    .music-toggle[aria-pressed="true"] { color: #ffb6ce; background: rgba(255, 159, 193, .09); }
-    .track-label { margin: 9px 0 0; font-size: 9px; letter-spacing: .06em; }
-    .track-label a { color: #aa849c; text-decoration: none; }
-    .track-label a:hover, .track-label a:focus-visible { color: #efb5cc; text-decoration: underline; }
-    .music-video { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .music-video.needs-player { position: relative; flex-shrink: 0; width: min(310px, calc(100vw - 32px)); height: 166px; clip-path: none; margin: 4px auto; z-index: 6; border: 1px solid #684153; border-radius: 10px; background: #150b1d; }
-    .music-video iframe { display: block; width: 100%; height: 100%; border: 0; }
-    [hidden] { display: none !important; }
-    .welcome {
-      position: fixed;
-      inset: 0;
-      z-index: 20;
-      display: grid;
-      place-items: center;
-      padding: max(28px, env(safe-area-inset-top)) 24px max(28px, env(safe-area-inset-bottom));
-      text-align: center;
-      background: radial-gradient(ellipse at 50% 37%, #38192d 0%, #150b1d 60%, #0e0c19 100%);
-    }
-    .welcome-content { position: relative; }
-    .welcome-heart { display: block; width: 65px; height: 65px; margin: 0 auto 24px; color: #ed84ac; filter: drop-shadow(0 0 22px rgba(245, 107, 167, .18)); }
-    .welcome .eyebrow { margin-bottom: 14px; }
-    .welcome h2 { margin: 0; font: italic 400 45px/1.1 Georgia, "Times New Roman", serif; letter-spacing: -.035em; }
-    .welcome-copy { margin: 17px 0 28px; color: #bba1b1; font-size: 13px; line-height: 1.85; }
-    .start-button { min-width: 190px; min-height: 49px; border: 1px solid #aa577c; border-radius: 99px; color: #fff0f4; background: #9e466e; font: 500 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .08em; padding: 13px 24px; cursor: pointer; box-shadow: 0 7px 30px rgba(217, 93, 149, .12); transition: transform .2s, background .2s; }
-    .start-button:hover { background: #b15d84; }
-    .start-button:active { transform: scale(.97); }
-    .start-button:focus-visible { outline: 2px solid #ffb0ca; outline-offset: 5px; }
-    .audio-note { margin: 15px 0 0; color: #927184; font-size: 10px; letter-spacing: .04em; }
-    #burst-layer { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
-    .burst-heart {
-      position: absolute;
-      width: var(--size, 20px);
-      height: var(--size, 20px);
-      color: var(--color, #ff99bb);
-      filter: drop-shadow(0 0 5px rgba(255, 111, 162, .4));
-      animation: burst 1.45s var(--delay, 0s) cubic-bezier(.15, .55, .35, 1) forwards;
-    }
-    .burst-heart svg { display: block; width: 100%; height: 100%; overflow: visible; fill: currentColor; }
-    .is-paused *, .is-paused *::before, .is-paused *::after { animation-play-state: paused !important; }
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-    @keyframes grow-stem { to { stroke-dashoffset: 0; } }
-    @keyframes leaf-open {
-      from { opacity: 0; transform: scale(0) rotate(-12deg); }
-      to { opacity: 1; transform: scale(1) rotate(0); }
-    }
-    @keyframes petal-open {
-      0% { opacity: 0; transform: scale(0) rotate(-13deg); }
-      35% { opacity: 1; }
-      100% { opacity: 1; transform: scale(1) rotate(0); }
-    }
-    @keyframes center-open {
-      from { opacity: 0; transform: scale(0) rotate(-20deg); }
-      to { opacity: 1; transform: scale(1) rotate(0); }
-    }
-    @keyframes heart-arrive {
-      from { opacity: 0; transform: translateY(18px) scale(0); }
-      to { opacity: 1; transform: translateY(0) scale(var(--scale, 1)); }
-    }
-    @keyframes heart-float {
-      0%, 100% { transform: translate(0, 0) rotate(-5deg); }
-      50% { transform: translate(var(--drift, 6px), -10px) rotate(6deg); }
-    }
-    @keyframes sway {
-      0%, 100% { transform: rotate(-1deg); }
-      50% { transform: rotate(1deg); }
-    }
-    @keyframes twinkle {
-      0%, 100% { opacity: .13; transform: scale(.75); }
-      50% { opacity: .65; transform: scale(1.25); }
-    }
-    @keyframes soft-appear { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes burst {
-      0% { opacity: 0; transform: translate(-50%, -50%) scale(.15) rotate(0deg); }
-      15% { opacity: 1; }
-      100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(var(--scale, 1)) rotate(var(--rotation)); }
-    }
-    @media (max-height: 670px) {
-      .experience { padding-top: max(20px, env(safe-area-inset-top)); }
-      .eyebrow { margin-bottom: 5px; }
-      h1 { font-size: 30px; }
-      .intro .detail { margin-top: 5px; }
-      .stage { min-height: 350px; height: 64svh; }
-      .hint { margin-top: 7px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .is-blooming .stem-line,
-      .is-blooming .leaf,
-      .is-blooming .petal-grow,
-      .is-blooming .flower-center,
-      .is-blooming .heart-arrive,
-      .replay-delay.is-blooming { animation-delay: 0s !important; animation-duration: .01ms; }
-      .is-blooming .inner-ring .petal-grow { animation-delay: 0s; }
-      .star, .is-blooming .heart-float, .is-blooming .blossom-sway, .welcome-content { animation: none; }
-      .heart-arrive { opacity: 1; transform: none; }
-      .start-button { transition: none; }
-      .replay { transition: none; }
-    }
+    *{box-sizing:border-box}html,body{margin:0;min-width:280px;min-height:100%;background:#08080c;color:#f4dce6}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+    .experience{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;max-width:650px;min-height:100vh;min-height:100svh;margin:auto;padding:max(22px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom))}
+    .intro{text-align:center;z-index:3;pointer-events:none}.eyebrow{margin:0 0 8px;color:#bf91a7;font:10px/1.5 "Courier New",monospace;letter-spacing:.24em;text-transform:uppercase}h1{margin:0;font:400 clamp(25px,6vw,34px)/1.2 Georgia,serif;letter-spacing:-.025em}.detail{margin:7px 0 0;color:#98828f;font-size:11px;letter-spacing:.025em}
+    .stage{position:relative;width:min(100%,490px);height:min(70svh,650px);min-height:430px;margin:0 auto -7px;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none}#scene{display:block;width:100%;height:100%;image-rendering:pixelated;outline:0}
+    .heart-cloud{position:absolute;inset:2% 0 auto;height:96px;pointer-events:none}.ascii-heart{position:absolute;left:var(--x);top:var(--y);color:var(--c,#ef99bd);font:700 var(--s,18px)/1 "Courier New",monospace;text-shadow:0 0 10px #ff51902b;animation:heart-float var(--d,4s) var(--wait,0s) ease-in-out infinite}.controls{position:relative;z-index:4;text-align:center;opacity:0;transition:opacity .65s}.controls.is-blooming{opacity:1}.control-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.replay{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid #79465a;border-radius:4px;color:#e8b5cb;background:#140e14;font:inherit;font:11px "Courier New",monospace;cursor:pointer}.replay:hover{background:#291521;border-color:#c67c9e}.replay:active{transform:translateY(1px)}.replay:focus-visible,.track-label a:focus-visible,.start-button:focus-visible{outline:2px solid #f7b3d1;outline-offset:4px}.replay svg{width:14px;height:14px;fill:#dd93b4}.music-toggle:disabled{opacity:.4;cursor:default}.music-toggle svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.hint{margin:10px 0 0;color:#8e7785;font-size:10px}.track-label{margin:7px 0 0;font-size:9px}.track-label a{color:#ac869a;text-decoration:none}.music-video{position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.music-video.needs-player{position:relative;flex-shrink:0;width:min(310px,calc(100vw - 28px));height:166px;clip-path:none;margin:4px auto;z-index:5;border:1px solid #684153;border-radius:5px;background:#08080c}.music-video iframe{display:block;width:100%;height:100%;border:0}[hidden]{display:none!important}
+    .welcome{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:max(28px,env(safe-area-inset-top)) 24px max(28px,env(safe-area-inset-bottom));text-align:center;background:#08080c}.welcome-content{position:relative}.welcome-heart{display:block;width:65px;height:65px;margin:0 auto 24px;color:#e183ad}.welcome .eyebrow{margin-bottom:14px}.welcome h2{margin:0;font:400 46px/1.1 "Courier New",monospace;letter-spacing:-.08em}.welcome-copy{margin:17px 0 28px;color:#b699a9;font:13px/1.85 "Courier New",monospace}.start-button{min-width:190px;min-height:49px;padding:12px 22px;border:1px solid #a6537d;border-radius:3px;color:#ffe7f0;background:#7f3459;font:500 13px "Courier New",monospace;letter-spacing:.08em;cursor:pointer}.start-button:hover{background:#a44976}.start-button:active{transform:translateY(1px)}.audio-note{margin:15px 0 0;color:#8d7080;font-size:10px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;margin:-1px}.burst-heart{position:absolute;width:var(--size,18px);height:var(--size,18px);color:var(--color,#ff9abb);pointer-events:none;animation:burst 1.35s var(--delay,0s) ease-out forwards}.burst-heart svg{width:100%;height:100%;fill:currentColor}#burst-layer{position:absolute;inset:0;pointer-events:none}
+    @keyframes heart-float{0%,100%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(var(--dx,6px),-9px) rotate(6deg)}}@keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(var(--scale,1)) rotate(var(--rotation))}}
+    @media(max-height:670px){.experience{padding-top:max(16px,env(safe-area-inset-top))}.stage{min-height:380px;height:66svh}.detail{margin-top:4px}}
+    @media(prefers-reduced-motion:reduce){.ascii-heart,.burst-heart{animation:none}.controls{transition:none}.start-button,.replay{transition:none}}
   </style>
 </head>
 <body>
-  <main class="experience">
-    <div class="halo" aria-hidden="true"></div>
-    <header class="intro">
-      <p class="eyebrow">✦ &nbsp; Senin için &nbsp; ✦</p>
-      <h1>Bir çiçekten fazlası.</h1>
-      <p class="detail">Kalbimin en güzel yerinde, hep sen.</p>
-    </header>
-
-    <div class="stage" id="stage">
-      <svg class="scene" id="scene" viewBox="0 0 500 660" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scene-title scene-description">
-        <title id="scene-title">E harfiyle açan pembe çiçek</title>
-        <desc id="scene-description">Pembe bir çiçeğin ortasında E harfi, üzerinde yüzen kalplerden oluşan bir bulut. Ekrana dokununca yeni kalpler çıkar.</desc>
-        <defs>
-          <linearGradient id="stemGradient" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0" stop-color="#335b4b"/>
-            <stop offset=".5" stop-color="#689079"/>
-            <stop offset="1" stop-color="#9baa83"/>
-          </linearGradient>
-          <linearGradient id="leafGradient" x1="0" y1=".5" x2="1" y2=".5">
-            <stop offset="0" stop-color="#253f38"/>
-            <stop offset=".55" stop-color="#557760"/>
-            <stop offset="1" stop-color="#8eaa88"/>
-          </linearGradient>
-          <linearGradient id="leafGradientRight" x1="1" y1=".5" x2="0" y2=".5">
-            <stop offset="0" stop-color="#253f38"/>
-            <stop offset=".55" stop-color="#557760"/>
-            <stop offset="1" stop-color="#8eaa88"/>
-          </linearGradient>
-          <radialGradient id="petalGradient" cx=".52" cy=".12" r=".9">
-            <stop offset="0" stop-color="#ffd0df"/>
-            <stop offset=".3" stop-color="#f79bbb"/>
-            <stop offset=".72" stop-color="#d85e8c"/>
-            <stop offset="1" stop-color="#92385f"/>
-          </radialGradient>
-          <radialGradient id="innerPetalGradient" cx=".5" cy=".15" r=".9">
-            <stop offset="0" stop-color="#ffc2d7"/>
-            <stop offset=".45" stop-color="#f47ca7"/>
-            <stop offset="1" stop-color="#a93b6b"/>
-          </radialGradient>
-          <radialGradient id="centerGradient" cx=".4" cy=".3" r=".8">
-            <stop offset="0" stop-color="#ffdeb0"/>
-            <stop offset=".6" stop-color="#eeb879"/>
-            <stop offset="1" stop-color="#b67756"/>
-          </radialGradient>
-          <linearGradient id="heartPink" x1="0" y1="0" x2=".8" y2="1">
-            <stop offset="0" stop-color="#ffd1df"/>
-            <stop offset=".45" stop-color="#ff91b7"/>
-            <stop offset="1" stop-color="#d75088"/>
-          </linearGradient>
-          <linearGradient id="heartCoral" x1="0" y1="0" x2=".8" y2="1">
-            <stop offset="0" stop-color="#ffcdc6"/>
-            <stop offset=".6" stop-color="#f78fa6"/>
-            <stop offset="1" stop-color="#cb5c85"/>
-          </linearGradient>
-          <radialGradient id="cloudGlow">
-            <stop offset="0" stop-color="#ed7faa" stop-opacity=".17"/>
-            <stop offset="1" stop-color="#ed7faa" stop-opacity="0"/>
-          </radialGradient>
-          <radialGradient id="groundGlow">
-            <stop offset="0" stop-color="#a7819a" stop-opacity=".18"/>
-            <stop offset="1" stop-color="#a7819a" stop-opacity="0"/>
-          </radialGradient>
-          <filter id="flowerGlow" x="-40%" y="-40%" width="180%" height="180%">
-            <feDropShadow dx="0" dy="0" stdDeviation="13" flood-color="#e65d99" flood-opacity=".15"/>
-          </filter>
-          <filter id="letterShadow" x="-30%" y="-30%" width="160%" height="160%">
-            <feDropShadow dx="0" dy="2" stdDeviation="1.4" flood-color="#fff2d7" flood-opacity=".28"/>
-          </filter>
-          <path id="heartShape" d="M0 10C-5 6-20-2-20-13-20-25-5-30 0-17 5-30 20-25 20-13 20-2 5 6 0 10Z"/>
-          <path id="petalShape" d="M0 0C-57-22-76-70-39-110-21-129 21-129 39-110 76-70 57-22 0 0Z"/>
-          <path id="petalVein" d="M0-12C-4-46-2-75 0-105" fill="none" stroke="#ffd0e0" stroke-opacity=".17" stroke-width="1.4" stroke-linecap="round"/>
-        </defs>
-
-        <ellipse cx="250" cy="633" rx="136" ry="19" fill="url(#groundGlow)"/>
-        <g fill="none" stroke-linecap="round">
-          <path class="stem-line" pathLength="1" d="M250 625C260 554 227 476 246 405 254 364 251 328 250 292" stroke="url(#stemGradient)" stroke-width="8"/>
-          <path class="stem-line" pathLength="1" d="M252 620C262 549 231 474 249 409 257 363 253 324 252 292" stroke="#b9caa0" stroke-opacity=".28" stroke-width="1.4"/>
-        </g>
-
-        <g class="leaf leaf-left" style="--origin: 100% 100%">
-          <path d="M243 493C195 481 154 446 153 397 203 390 241 432 243 493Z" fill="url(#leafGradient)"/>
-          <path d="M238 482C217 451 188 426 164 407M222 460L211 430M204 442L182 437" fill="none" stroke="#adc0a0" stroke-width="1.4" stroke-opacity=".35" stroke-linecap="round"/>
-        </g>
-        <g class="leaf leaf-right" style="--origin: 0% 100%">
-          <path d="M250 551C262 494 305 459 353 469 341 520 302 550 250 551Z" fill="url(#leafGradientRight)"/>
-          <path d="M261 539C286 510 312 489 342 478M284 514L290 488M309 494L326 497" fill="none" stroke="#b0c29b" stroke-width="1.4" stroke-opacity=".32" stroke-linecap="round"/>
-        </g>
-        <g class="leaf leaf-small" style="--origin: 100% 100%">
-          <path d="M244 420C218 413 198 392 199 366 226 367 245 391 244 420Z" fill="url(#leafGradient)" opacity=".9"/>
-          <path d="M239 413L206 376" stroke="#b3c99d" stroke-opacity=".25" stroke-width="1"/>
-        </g>
-
-        <g class="blossom-sway">
-          <g transform="translate(250 292)" filter="url(#flowerGlow)">
-            <g class="outer-ring">
-              <g transform="rotate(0)"><g class="petal-grow" style="--i:0"><use href="#petalShape" fill="url(#petalGradient)"/><use href="#petalVein"/></g></g>
-              <g transform="rotate(45)"><g class="petal-grow" style="--i:1"><use href="#petalShape" fill="url(#petalGradient)"/><use href="#petalVein"/></g></g>
-              <g transform="rotate(90)"><g class="petal-grow" style="--i:2"><use href="#petalShape" fill="url(#petalGradient)"/><use href="#petalVein"/></g></g>
-              <g transform="rotate(135)"><g class="petal-grow" style="--i:3"><use href="#petalShape" fill="url(#petalGradient)"/><use href="#petalVein"/></g></g>
-              <g transform="rotate(180)"><g class="petal-grow" style="--i:4"><use href="#petalShape" fill="url(#petalGradient)"/><use href="#petalVein"/></g></g>
-              <g transform="rotate(225)"><g class="petal-grow" style="--i:5"><use href="#petalShape" fill="url(#petalGradient)"/><use href="#petalVein"/></g></g>
-              <g transform="rotate(270)"><g class="petal-grow" style="--i:6"><use href="#petalShape" fill="url(#petalGradient)"/><use href="#petalVein"/></g></g>
-              <g transform="rotate(315)"><g class="petal-grow" style="--i:7"><use href="#petalShape" fill="url(#petalGradient)"/><use href="#petalVein"/></g></g>
-            </g>
-            <g class="inner-ring" transform="rotate(22.5) scale(.74)">
-              <g transform="rotate(0)"><g class="petal-grow" style="--i:0"><use href="#petalShape" fill="url(#innerPetalGradient)"/><use href="#petalVein"/></g></g>
-              <g transform="rotate(45)"><g class="petal-grow" style="--i:1"><use href="#petalShape" fill="url(#innerPetalGradient)"/><use href="#petalVein"/></g></g>
-              <g transform="rotate(90)"><g class="petal-grow" style="--i:2"><use href="#petalShape" fill="url(#innerPetalGradient)"/><use href="#petalVein"/></g></g>
-              <g transform="rotate(135)"><g class="petal-grow" style="--i:3"><use href="#petalShape" fill="url(#innerPetalGradient)"/><use href="#petalVein"/></g></g>
-              <g transform="rotate(180)"><g class="petal-grow" style="--i:4"><use href="#petalShape" fill="url(#innerPetalGradient)"/><use href="#petalVein"/></g></g>
-              <g transform="rotate(225)"><g class="petal-grow" style="--i:5"><use href="#petalShape" fill="url(#innerPetalGradient)"/><use href="#petalVein"/></g></g>
-              <g transform="rotate(270)"><g class="petal-grow" style="--i:6"><use href="#petalShape" fill="url(#innerPetalGradient)"/><use href="#petalVein"/></g></g>
-              <g transform="rotate(315)"><g class="petal-grow" style="--i:7"><use href="#petalShape" fill="url(#innerPetalGradient)"/><use href="#petalVein"/></g></g>
-            </g>
-          </g>
-          <g class="flower-center">
-            <circle cx="250" cy="292" r="51" fill="#9a4767" opacity=".45"/>
-            <circle cx="250" cy="292" r="47" fill="url(#centerGradient)"/>
-            <circle cx="250" cy="292" r="40" fill="none" stroke="#fff0c8" stroke-opacity=".32" stroke-width="1"/>
-            <circle cx="250" cy="292" r="44" fill="none" stroke="#ffe4b3" stroke-opacity=".6" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
-            <text x="250" y="313" text-anchor="middle" fill="#71404a" font-family="Georgia, 'Times New Roman', serif" font-size="66" font-weight="400" filter="url(#letterShadow)">E</text>
-          </g>
-        </g>
-
-        <g class="heart-cloud" aria-hidden="true">
-          <ellipse cx="250" cy="89" rx="167" ry="83" fill="url(#cloudGlow)"/>
-          <g transform="translate(250 55)"><g class="heart-arrive" style="--i:0;--scale:1.02"><g class="heart-float" style="--i:0;--duration:4.4s;--drift:7px"><use href="#heartShape" class="heart-tone-1"/></g></g></g>
-          <g transform="translate(210 77)"><g class="heart-arrive" style="--i:1;--scale:.68;--duration:3.7s"><g class="heart-float" style="--i:1;--duration:3.7s;--drift:-9px"><use href="#heartShape" class="heart-tone-2"/></g></g></g>
-          <g transform="translate(293 76)"><g class="heart-arrive" style="--i:2;--scale:.76"><g class="heart-float" style="--i:2;--duration:4.9s;--drift:8px"><use href="#heartShape" class="heart-tone-1"/></g></g></g>
-          <g transform="translate(171 108)"><g class="heart-arrive" style="--i:3;--scale:.57"><g class="heart-float" style="--i:3;--duration:4.2s;--drift:-6px"><use href="#heartShape" class="heart-tone-3"/></g></g></g>
-          <g transform="translate(334 108)"><g class="heart-arrive" style="--i:4;--scale:.54"><g class="heart-float" style="--i:4;--duration:3.9s;--drift:9px"><use href="#heartShape" class="heart-tone-2"/></g></g></g>
-          <g transform="translate(126 135)"><g class="heart-arrive" style="--i:5;--scale:.38"><g class="heart-float" style="--i:5;--duration:4.5s;--drift:-8px"><use href="#heartShape" class="heart-tone-1"/></g></g></g>
-          <g transform="translate(378 140)"><g class="heart-arrive" style="--i:6;--scale:.44"><g class="heart-float" style="--i:6;--duration:5.2s;--drift:7px"><use href="#heartShape" class="heart-tone-3"/></g></g></g>
-          <g transform="translate(147 75)"><g class="heart-arrive" style="--i:7;--scale:.3"><g class="heart-float" style="--i:7;--duration:4s;--drift:-6px"><use href="#heartShape" class="heart-tone-2"/></g></g></g>
-          <g transform="translate(355 77)"><g class="heart-arrive" style="--i:8;--scale:.33"><g class="heart-float" style="--i:8;--duration:5s;--drift:6px"><use href="#heartShape" class="heart-tone-1"/></g></g></g>
-          <g transform="translate(245 120)"><g class="heart-arrive" style="--i:9;--scale:.48"><g class="heart-float" style="--i:9;--duration:4.7s;--drift:-7px"><use href="#heartShape" class="heart-tone-2"/></g></g></g>
-          <g transform="translate(195 143)"><g class="heart-arrive" style="--i:10;--scale:.36"><g class="heart-float" style="--i:10;--duration:4.3s;--drift:8px"><use href="#heartShape" class="heart-tone-1"/></g></g></g>
-          <g transform="translate(311 143)"><g class="heart-arrive" style="--i:11;--scale:.39"><g class="heart-float" style="--i:11;--duration:3.8s;--drift:-7px"><use href="#heartShape" class="heart-tone-3"/></g></g></g>
-        </g>
-      </svg>
-      <div id="burst-layer" aria-hidden="true"></div>
-    </div>
-
-    <footer class="controls replay-delay" id="controls">
-      <div class="control-buttons">
-        <button class="replay" id="replay" type="button" aria-label="Çiçek açma animasyonunu yeniden başlat">
-          <svg viewBox="-24 -32 48 48" aria-hidden="true"><use href="#heartShape"/></svg>
-          Tekrar açtır
-        </button>
-        <button class="replay music-toggle" id="music-toggle" type="button" aria-label="Join Me in Death şarkısını başlat" aria-pressed="false" disabled>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12M9 9l11-2M9 18c0 2-2 3-4 3s-3-1-3-2 2-3 4-3c1 0 2 .2 3 1Zm11-2c0 2-2 3-4 3s-3-1-3-2 2-3 4-3c1 0 2 .2 3 1Z"/></svg>
-          <span id="music-label">Müzik</span>
-        </button>
-      </div>
-      <p class="hint">Kalp çıkarmak için çiçeğe dokun</p>
-      <p class="track-label"><a href="https://www.youtube.com/watch?v=DanMZQ8uF1I" target="_blank" rel="noopener noreferrer">♫ &nbsp; HIM · Join Me in Death</a></p>
-    </footer>
-    <div class="music-video" id="music-video">
-      <div id="music-embed"></div>
-    </div>
-    <section class="welcome" id="welcome" aria-labelledby="welcome-title">
-      <div class="welcome-content">
-        <svg class="welcome-heart" viewBox="-24 -32 48 48" aria-hidden="true"><use href="#heartShape" fill="currentColor"/></svg>
-        <p class="eyebrow">✦ &nbsp; Küçük bir sürpriz &nbsp; ✦</p>
-        <h2 id="welcome-title">Senin için.</h2>
-        <p class="welcome-copy">Bir çiçek, birkaç kalp<br>ve bize bir şarkı.</p>
-        <button class="start-button" id="start" type="button">Çiçeği aç &nbsp; ♥</button>
-        <p class="audio-note">Sonra oynatıcıdan şarkıyı başlat</p>
-      </div>
-    </section>
-    <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
-  </main>
-
-  <script>
-    (() => {
-      'use strict';
-      const scene = document.getElementById('scene');
-      const controls = document.getElementById('controls');
-      const stage = document.getElementById('stage');
-      const layer = document.getElementById('burst-layer');
-      const replay = document.getElementById('replay');
-      const announcement = document.getElementById('announcement');
-      const start = document.getElementById('start');
-      const welcome = document.getElementById('welcome');
-      const musicToggle = document.getElementById('music-toggle');
-      const musicLabel = document.getElementById('music-label');
-      const musicVideo = document.getElementById('music-video');
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      let musicPlayer;
-      let musicReady = false;
-      let musicRequested = false;
-      let musicPauseTimer;
-      let musicPlaying = false;
-      let seed = 73421;
-      let bloomTimer;
-      let cleanupTimers = [];
-
-      // Seeded randomness keeps the composition stable on every visit.
-      function random() {
-        seed = (seed * 16807) % 2147483647;
-        return (seed - 1) / 2147483646;
+<main class="experience">
+  <header class="intro"><p class="eyebrow">[ SENİN İÇİN ]</p><h1>Bir demet kod, bir demet çiçek.</h1><p class="detail">Karakterlerle, sana özel.</p></header>
+  <div class="stage" id="stage">
+    <canvas id="scene" role="img" aria-label="Piksel ve ASCII karakterlerle çizilmiş, dönen pembe gül buketi. Üstünde kalplerden oluşan bağımsız E bulutu var."></canvas>
+    <div class="heart-cloud" id="heart-cloud" hidden aria-hidden="true"></div>
+    <div id="burst-layer" aria-hidden="true"></div>
+  </div>
+  <footer class="controls" id="controls"><div class="control-buttons">
+    <button class="replay" id="replay" type="button" aria-label="Buket animasyonunu yeniden başlat"><svg viewBox="-24 -32 48 48" aria-hidden="true"><use href="#heartShape"/></svg> Tekrar açtır</button>
+    <button class="replay music-toggle" id="music-toggle" type="button" aria-label="Join Me in Death şarkısını başlat" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12M9 9l11-2M9 18c0 2-2 3-4 3s-3-1-3-2 2-3 4-3c1 0 2 .2 3 1Zm11-2c0 2-2 3-4 3s-3-1-3-2 2-3 4-3c1 0 2 .2 3 1Z"/></svg><span id="music-label">Müzik</span></button>
+  </div><p class="hint">Kalp çıkarmak için Bukete dokun</p><p class="track-label"><a href="https://www.youtube.com/watch?v=DanMZQ8uF1I" target="_blank" rel="noopener noreferrer">♫ &nbsp; HIM · Join Me in Death · slowed 0.75×</a></p></footer>
+  <div class="music-video" id="music-video"><div id="music-embed"></div></div>
+  <section class="welcome" id="welcome" aria-labelledby="welcome-title"><div class="welcome-content">
+    <svg class="welcome-heart" viewBox="-24 -32 48 48" aria-hidden="true"><use href="#heartShape" fill="currentColor"/></svg><p class="eyebrow">[ SENİN İÇİN ]</p><h2 id="welcome-title">Bir Buket.</h2><p class="welcome-copy">Kodla çizilen çiçekler,<br>birkaç kalp ve bir şarkı.</p><button class="start-button" id="start" type="button">Buketi aç &nbsp; ♥</button><p class="audio-note">Sonra oynatıcıdan şarkıyı başlat</p>
+  </div></section><p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+</main>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="heartShape" d="M0 10C-5 6-20-2-20-13-20-25-5-30 0-17 5-30 20-25 20-13 20-2 5 6 0 10Z"/></defs></svg>
+<script>
+(() => {
+'use strict';
+// Point-cloud geometry adapted from Alish Sharma's MIT-licensed ASCII bouquet.
+// The browser renderer, palette, animation and monogram are this page's adaptation.
+const scene=document.getElementById('scene'),ctx=scene.getContext('2d'),stage=document.getElementById('stage');
+const controls=document.getElementById('controls'),cloud=document.getElementById('heart-cloud'),layer=document.getElementById('burst-layer');
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const PINK=['#742743','#9a3d66','#c05787','#d174a1','#e598ba','#f4b2ce','#ffdbdf'];
+const RED=['#621c31','#7f2647','#a52e5d','#c8497a','#d76995','#e992b3'];
+const WHITE=['#756468','#9a7c81','#bf9c9a','#dfc5bb','#f5e0d3','#fff1e0'];
+const GREEN=['#102316','#19341c','#2e4b25','#486637','#6b854f','#96ae78'];
+const PAPER=['#91556e','#ac617f','#bf7595','#d18da9','#e0a8bf','#efc7d9','#ffe2ed'];
+const RIBBON=['#a34f7d','#c66d9d','#df8fba','#f4bad5','#ffe0ed'];
+const GOLD=['#78422b','#aa6644','#d39061','#edbb79','#ffe0ac'];
+const SHADE=' .:-=+*%@',PETAL_SHADE=' .+*#%';
+const norm=v=>{const m=Math.hypot(...v)||1;return v.map(n=>n/m)};
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const add=(p,d,k)=>p.map((v,i)=>v+d[i]*k);
+let seed=73421;
+function random(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}
+const normLight=norm([-.45,.6,.66]);
+function makeBouquet(){
+  let s=21;const rnd=()=>{s=(s*16807)%2147483647;return(s-1)/2147483646};
+  const points=[],flowers=[],babies=[],sparkles=[],N=12,neck=[0,-.12,0],C=[0,.12,0],D=.64;
+  const put=(p,n,pal,tone=0,two=false,override=null)=>points.push({p,n,pal,tone,two,override});
+  for(let i=0;i<N;i++){
+    const el=(88-60*Math.sqrt(i/(N-1)))*Math.PI/180,az=i*Math.PI*(3-Math.sqrt(5));
+    const d=[Math.cos(el)*Math.cos(az),Math.sin(el),Math.cos(el)*Math.sin(az)],pos=add(C,d,D*(.92+rnd()*.13)),axis=norm(d),base=add(pos,axis,-.03);
+    for(let j=0;j<90;j++){const t=j/89,p=base.map((v,k)=>v+(neck[k]-v)*t);put(p,[axis[0],0,axis[2]],GREEN,-.15,true)}
+    if(i===4||i===8){flowers.push({pos,kind:'tulip',pal:i===4?PINK:RED,R:.155,phase:rnd()*6.28})}
+    else{const type=i%5;flowers.push({pos,kind:'disc',pal:type===0||type===3?WHITE:type===1?RED:PINK,center:GOLD,petals:7+(i%3)*2,R:.15+rnd()*.022,phase:rnd()*6.28})}
+  }
+  for(let i=0;i<11;i++){
+    const a=(i+.4)/11*Math.PI*2,c=Math.cos(a),s=Math.sin(a),base=[.26*c,.3,.26*s],d=norm([c,.15,s]),side=[-s,0,c],n=norm(cross(side,d));
+    for(let ti=0;ti<36;ti++)for(let wi=-5;wi<=5;wi++){
+      const t=ti/35,w=wi/5,curl=.025*w*w,p=[base[0]+d[0]*.34*t+side[0]*.075*Math.sin(Math.PI*t)*w+n[0]*curl,base[1]+d[1]*.34*t-.1*t*t+n[1]*curl,base[2]+d[2]*.34*t+side[2]*.075*Math.sin(Math.PI*t)*w+n[2]*curl];put(p,n,GREEN,wi===0?-.25:0,true)
+    }
+  }
+  const y0=-.32,y1=.30,r0=.065,r1=.54,k=(r1-r0)/(y1-y0);
+  for(let i=0;i<72;i++){
+    const t=i/71,r=r0+(r1-r0)*t,count=Math.max(8,Math.floor(170*r));
+    for(let j=0;j<count;j++){
+      const ph=(j+rnd())/count*Math.PI*2,c=Math.cos(ph),s=Math.sin(ph),y=y0+(y1-y0)*t+(t>.9?.025*Math.sin(9*ph):0),n=norm([c,-k,s]);put([r*c,y,r*s],n,PAPER,.22*(Math.abs(Math.sin(5*ph))-.6))
+    }
+  }
+  for(let i=0;i<7;i++){const a=i/7*Math.PI*2,sx=.025*Math.cos(a),sz=.025*Math.sin(a);for(let j=0;j<44;j++){const t=j/43;put([sx*(1+1.2*t),-.32-.28*t,sz*(1+1.2*t)],[Math.cos(a),0,Math.sin(a)],GREEN,-.1,true)}}
+  const by=-.18,br=r0+k*(by-y0)+.01;
+  for(let j=0;j<100;j++){const a=j/100*Math.PI*2;for(const dy of[-.014,0,.014])put([br*Math.cos(a),by+dy,br*Math.sin(a)],[Math.cos(a),0,Math.sin(a)],RIBBON)}
+  const knot=[0,by,br+.01];
+  for(const side of[-1,1]){
+    for(let j=0;j<84;j++){const a=j/84*Math.PI*2;for(const fill of[1,.7])put([knot[0]+side*(.07+.07*Math.cos(a))*fill, knot[1]+(.04*Math.sin(a)+.02*(.07+.07*Math.cos(a))/.14)*fill, knot[2]+.01],[side*.3,.2,.93],RIBBON,.1,true)}
+    for(let j=0;j<36;j++){const t=j/35;put([knot[0]+side*.06*t,knot[1]-.15*t,knot[2]+.015],[side*.2,0,.98],RIBBON,-.05+.05*Math.sin(t*9),true)}
+  }
+  for(const dx of[-.01,0,.01])put([dx,by,knot[2]+.02],[0,0,1],RIBBON,.2,true,'@');
+  for(let i=0;i<100;i++){const a=rnd()*Math.PI*2,e=.3+rnd()*1.1,r=.4+rnd()*.18;babies.push([r*Math.cos(a)*Math.cos(e),C[1]+r*Math.sin(e),r*Math.sin(a)*Math.cos(e),rnd()*6.28])}
+  for(let i=0;i<34;i++){const a=rnd()*Math.PI*2,r=.75+rnd()*.2;sparkles.push([r*Math.cos(a),-.3+rnd()*1.3,r*Math.sin(a),rnd()*6.28,1.5+rnd()*2.5])}
+  return{points,flowers,babies,sparkles};
+}
+const model=makeBouquet();
+let raf=0,startTime=0,lastPaint=0,lastTick=0,sceneTime=0,active=false,cols=0,rows=0;
+let bloomTimer,particleTimers=[];
+function resize(){
+  const r=stage.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2),w=Math.floor(r.width/3),h=Math.floor(r.height/5);
+  if(cols===w&&rows===h)return;cols=Math.max(72,w);rows=h;scene.width=cols*3*dpr;scene.height=rows*5*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.textBaseline='top';ctx.textAlign='left';draw();
+}
+function draw(){
+  if(!cols||!rows)return;
+  const progress=reduceMotion.matches?1:Math.min(1,(performance.now()-startTime)/2700),ease=1-Math.pow(1-progress,3),opening=.04+.96*ease;
+  const scale=Math.max(1,Math.min((rows-8)/1.45,(cols-8)/2.75)),sx=scale*2,cx=cols/2,cy=1+.78*scale,tilt=.30,angle=sceneTime*.40,ca=Math.cos(angle),sa=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
+  const grid=new Array(cols*rows),depth=new Float32Array(cols*rows);depth.fill(-1e9);
+  const project=(x,y,z)=>{const xr=x*ca-z*sa,zr=x*sa+z*ca,yp=y-.2,yt=yp*ct-zr*st,zt=yp*st+zr*ct;return[cx+xr*sx, cy-yt*scale+12,zt,4/(4-zt)]};
+  function plot(col,row,z,char,color){col=Math.floor(col);row=Math.floor(row);if(row<0||row>=rows-1||col<0||col>=cols)return;const i=row*cols+col;if(z>depth[i]){depth[i]=z;grid[i]={char,color}}}
+  for(const pt of model.points){
+    const[x,y,z]=project(pt.p[0],pt.p[1]-(.98-opening)*1.6,pt.p[2]);const[nxr,nyr,nzr]=[pt.n[0]*ca-pt.n[2]*sa,pt.n[1],pt.n[0]*sa+pt.n[2]*ca],nyt=nyr*ct-nzr*st,nzt=nyr*st+nzr*ct;
+    let dot=nxr*normLight[0]+nyt*normLight[1]+nzt*normLight[2];if(pt.two&&dot<0)dot=-dot*.55;
+    const b=pt.pal===PAPER?Math.max(.48,Math.min(.999,.65+.3*Math.max(0,dot)+pt.tone*.5)):pt.pal===RIBBON?Math.max(.52,Math.min(.999,.25+.75*Math.max(0,dot)+pt.tone)):Math.max(0,Math.min(.999,.25+.75*Math.max(0,dot)+pt.tone)),ch=pt.override||SHADE[Math.floor(b*SHADE.length)];plot(x,y,z,ch,pt.pal[Math.floor(b*pt.pal.length)])
+  }
+  for(const flower of model.flowers){
+    const[fx,fy,zt,f]=project(flower.pos[0],flower.pos[1]-(.98-opening)*1.6,flower.pos[2]),R=flower.R*opening,rx=R*f*sx,ry=R*f*scale,dim=-.35*(1-Math.max(0,Math.min(1,(zt+.6)/1.2))),rot=flower.phase+angle*.5;
+    for(let row=Math.floor(fy-ry)-1;row<Math.ceil(fy+ry)+1;row++)for(let col=Math.floor(fx-rx)-1;col<Math.ceil(fx+rx)+1;col++){
+      const dx=(col+.5-fx)/rx,dy=(row+.5-fy)/ry;if(flower.kind==='disc'){
+        const radius=Math.hypot(dx,dy);if(radius>1)continue;
+        if(radius<.27){const b=Math.max(0,Math.min(.999,.58-.35*dx-.32*dy+dim));plot(col,row,zt+.06,radius<.15?'@':'o',flower.center[Math.floor(b*flower.center.length)]);continue}
+        const ph=Math.atan2(dy,dx),reach=.30+.70*Math.pow(Math.abs(Math.cos(flower.petals*(ph+rot)/2)),.7);if(radius>reach)continue;
+        const b=Math.max(0,Math.min(.999,.65-.22*dx-.28*dy+.12*radius+(radius>reach-.14?-.22:0)+dim));
+        plot(col,row,zt+.04*(1-radius),PETAL_SHADE[Math.floor(b*PETAL_SHADE.length)],flower.pal[Math.floor(b*flower.pal.length)]);
+      }else{
+        const v=(1-dy)/2;if(v<0||v>1)continue;const hw=.62*Math.sin(Math.PI*.5*Math.min(1,v*1.5+.05));if(hw<=0||Math.abs(dx)>hw)continue;const xn=dx/hw;if(v>.72+.28*Math.pow(Math.cos(1.5*Math.PI*xn),2))continue;const b=Math.max(0,Math.min(.999,.58-.3*xn+.1*v+dim));plot(col,row,zt+.03,PETAL_SHADE[Math.floor(b*PETAL_SHADE.length)],flower.pal[Math.floor(b*flower.pal.length)])
       }
-
-      function makeStars() {
-        const fragment = document.createDocumentFragment();
-        for (let i = 0; i < 34; i += 1) {
-          const star = document.createElement('span');
-          star.className = 'star';
-          star.setAttribute('aria-hidden', 'true');
-          star.style.left = `${Math.round(random() * 96)}%`;
-          star.style.top = `${Math.round(random() * 86)}%`;
-          star.style.setProperty('--size', `${random() > .84 ? 3 : 2}px`);
-          star.style.setProperty('--duration', `${(3 + random() * 4).toFixed(2)}s`);
-          star.style.setProperty('--delay', `${(-random() * 5).toFixed(2)}s`);
-          fragment.appendChild(star);
-        }
-        stage.prepend(fragment);
-      }
-
-      function bloom() {
-        window.clearTimeout(bloomTimer);
-        scene.classList.remove('is-blooming');
-        controls.classList.remove('is-blooming');
-        // Restart CSS animations without reloading or making a network request.
-        void scene.getBoundingClientRect();
-        scene.classList.add('is-blooming');
-        controls.classList.add('is-blooming');
-        bloomTimer = window.setTimeout(() => {
-          celebration();
-        }, reduceMotion.matches ? 50 : 3400);
-      }
-
-      function heartElement(x, y, burst = true) {
-        const heart = document.createElement('span');
-        const angle = random() * Math.PI * 2;
-        const distance = burst ? 38 + random() * 105 : 45 + random() * 115;
-        const colors = ['#ff9abb', '#ffd0da', '#f178a4', '#ffad9f'];
-        heart.className = 'burst-heart';
-        heart.style.left = `${x}px`;
-        heart.style.top = `${y}px`;
-        heart.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
-        heart.style.setProperty('--ty', `${Math.sin(angle) * distance - 35}px`);
-        heart.style.setProperty('--size', `${12 + random() * 19}px`);
-        heart.style.setProperty('--scale', `${.55 + random() * .65}`);
-        heart.style.setProperty('--rotation', `${-45 + random() * 90}deg`);
-        heart.style.setProperty('--delay', `${random() * .12}s`);
-        heart.style.setProperty('--color', colors[Math.floor(random() * colors.length)]);
-        heart.innerHTML = `<svg viewBox="-24 -31 48 45"><path d="${heartPath}"/></svg>`;
-        layer.appendChild(heart);
-        const timer = window.setTimeout(() => heart.remove(), 1700);
-        cleanupTimers.push(timer);
-      }
-
-      function burstAt(event) {
-        if (reduceMotion.matches || document.hidden) return;
-        if (event.pointerType === 'mouse' && event.button !== 0) return;
-        const rect = stage.getBoundingClientRect();
-        const x = event.clientX - rect.left;
-        const y = event.clientY - rect.top;
-        for (let i = 0; i < 11; i += 1) heartElement(x, y);
-      }
-
-      function celebration() {
-        if (reduceMotion.matches || document.hidden) return;
-        const rect = stage.getBoundingClientRect();
-        for (let i = 0; i < 20; i += 1) {
-          const x = rect.width * (.3 + random() * .4);
-          const y = rect.height * (.25 + random() * .3);
-          heartElement(x, y, false);
-        }
-      }
-
-      function setMusicState(playing) {
-        musicPlaying = playing;
-        musicToggle.setAttribute('aria-pressed', String(playing));
-        musicToggle.setAttribute('aria-label', playing ? 'Müziği durdur' : 'Join Me in Death şarkısını başlat');
-        musicLabel.textContent = playing ? 'Müziği durdur' : 'Müziği aç';
-      }
-
-      function requestMusic() {
-        musicRequested = true;
-        window.clearTimeout(musicPauseTimer);
-        if (!musicReady || !musicPlayer) {
-          musicLabel.textContent = 'Yükleniyor…';
-          return;
-        }
-        musicPlayer.setVolume(35);
-        musicPlayer.unMute();
-        musicPlayer.playVideo();
-        musicVideo.classList.add('needs-player');
-        musicLabel.textContent = 'Başlatılıyor…';
-      }
-
-      function toggleMusic() {
-        if (!musicPlayer || !musicReady) return;
-        if (musicPlaying) {
-          musicRequested = false;
-          musicPlayer.pauseVideo();
-          setMusicState(false);
-        } else {
-          requestMusic();
-        }
-      }
-
-      // HIM - Join Me in Death on YouTube; no audio file is bundled.
-      function initializeMusic() {
-        musicPlayer = new YT.Player('music-embed', {
-          videoId: 'DanMZQ8uF1I',
-          playerVars: { playsinline: 1, autoplay: 1, mute: 1, origin: window.location.origin },
-          events: {
-            onReady: () => {
-              musicVideo.dataset.playerState = 'ready';
-              musicVideo.dataset.trackId = 'DanMZQ8uF1I';
-              musicReady = true;
-              musicToggle.disabled = false;
-              if (musicRequested) requestMusic();
-              else setMusicState(false);
-            },
-            onStateChange: event => {
-              if (event.data === YT.PlayerState.PLAYING) {
-                musicVideo.dataset.playerState = 'playing';
-                musicVideo.classList.remove('needs-player');
-                setMusicState(true);
-              } else if (event.data === YT.PlayerState.PAUSED) {
-                musicVideo.dataset.playerState = 'paused';
-                setMusicState(false);
-              } else if (event.data === YT.PlayerState.UNSTARTED) {
-                musicVideo.dataset.playerState = 'ready';
-              }
-            },
-            onError: event => {
-              musicVideo.dataset.playerState = 'error';
-              musicVideo.dataset.playerError = String(event.data);
-              musicReady = false;
-              musicToggle.disabled = false;
-              musicLabel.textContent = 'YouTube’da aç';
-              musicVideo.classList.add('needs-player');
-            }
-          }
-        });
-      }
-      window.onYouTubeIframeAPIReady = initializeMusic;
-
-      start.addEventListener('click', () => {
-        welcome.hidden = true;
-        announcement.textContent = 'Senin için çiçek açıyor.';
-        musicVideo.classList.add('needs-player');
-        bloom();
-        requestMusic();
-      });
-      musicToggle.addEventListener('click', () => {
-        if (!musicReady && musicVideo.classList.contains('needs-player')) {
-          window.open('https://www.youtube.com/watch?v=DanMZQ8uF1I', '_blank', 'noopener,noreferrer');
-          return;
-        }
-        if (!window.YT) {
-          musicLabel.textContent = 'Yükleniyor…';
-          return;
-        }
-        toggleMusic();
-      });
-      document.querySelector('.track-label a').addEventListener('click', () => {
-        if (musicReady && musicPlaying) {
-          musicRequested = false;
-          window.clearTimeout(musicPauseTimer);
-          musicPauseTimer = window.setTimeout(() => musicPlayer.pauseVideo(), 1800);
-        }
-      });
-
-      // Each particle owns its SVG path, so it works offline and in older Safari.
-      const heartPath = 'M0 10C-5 6-20-2-20-13-20-25-5-30 0-17 5-30 20-25 20-13 20-2 5 6 0 10Z';
-      document.querySelectorAll('.replay use').forEach(use => {
-        use.parentElement.innerHTML = `<path d="${heartPath}"/>`;
-      });
-
-      replay.addEventListener('click', () => {
-        cleanupTimers.forEach(window.clearTimeout);
-        cleanupTimers = [];
-        layer.replaceChildren();
-        announcement.textContent = 'Çiçek yeniden açıyor.';
-        bloom();
-      });
-      stage.addEventListener('pointerdown', burstAt);
-      document.addEventListener('visibilitychange', () => {
-        document.body.classList.toggle('is-paused', document.hidden);
-      });
-      reduceMotion.addEventListener('change', () => {
-        if (reduceMotion.matches) {
-          layer.replaceChildren();
-          cleanupTimers.forEach(window.clearTimeout);
-          cleanupTimers = [];
-        }
-      });
-
-      window.setTimeout(() => {
-        if (!musicReady) {
-          musicToggle.disabled = false;
-          musicLabel.textContent = 'YouTube’da aç';
-          if (musicRequested) musicVideo.classList.add('needs-player');
-        }
-      }, 12000);
-      makeStars();
-      document.querySelectorAll('.outer-ring .petal-grow').forEach((petal, index) => {
-        petal.style.setProperty('--petal-delay', `${1.3 + index * .1}s`);
-      });
-      document.querySelectorAll('.inner-ring .petal-grow').forEach((petal, index) => {
-        petal.style.setProperty('--inner-petal-delay', `${1.65 + index * .09}s`);
-      });
-      document.querySelectorAll('.heart-arrive').forEach((heart, index) => {
-        heart.style.setProperty('--heart-delay', `${2.25 + index * .09}s`);
-        heart.firstElementChild.style.setProperty('--float-delay', `${3.05 - index * .35}s`);
-      });
-    })();
-  </script>
-  <script src="https://www.youtube.com/iframe_api" defer onerror="document.getElementById('music-toggle').disabled=false;document.getElementById('music-label').textContent='YouTube’da aç';document.getElementById('music-video').classList.add('needs-player')"></script>
+    }
+  }
+  for(const[x,y,z,phase]of model.babies){const[c,r,d]=project(x,y,z);plot(c,r,d+.02,Math.sin(sceneTime*2+phase)>.6?'*':'·',PINK[5])}
+  for(const[x,y,z,phase,speed]of model.sparkles){const[c,r,d]=project(x,y,z),tw=Math.sin(sceneTime*speed+phase);if(tw>0)plot(c,r,d,tw>.85?'*':tw>.4?'+':'·',tw>.7?'#ffe0ed':'#c988af')}
+  const imageWidth=cols*3,imageHeight=rows*5;ctx.fillStyle='#08080c';ctx.fillRect(0,0,imageWidth,imageHeight);ctx.font='5px "Courier New",monospace';
+  const byColor={};for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){const cell=grid[row*cols+col];if(!cell)continue;(byColor[cell.color]||(byColor[cell.color]=[])).push(col*3,row*5,cell.char)}
+  for(const[color,chars]of Object.entries(byColor)){ctx.fillStyle=color;for(let i=0;i<chars.length;i+=3)ctx.fillText(chars[i+2],chars[i],chars[i+1])}
+  const flowerTop=Math.min(...model.flowers.map(flower=>{const[fx,fy,zt,f]=project(flower.pos[0],flower.pos[1],flower.pos[2]);return(fy-flower.R*f*scale)*5}));
+  let heartSize=cols/18;const maxHeartSize=Math.max(2.8,(flowerTop-25)/7);heartSize=Math.min(heartSize,maxHeartSize);
+  const glyph=['11111','10000','10000','11110','10000','10000','11111'],cloudHeight=7*heartSize,cloudWidth=5*heartSize,cloudTop=flowerTop-cloudHeight-16,cloudLeft=imageWidth/2-cloudWidth/2,alpha=Math.max(0,(progress-.6)/.4);
+  ctx.font=`bold ${Math.ceil(heartSize*.9)}px "Courier New",monospace`;let cloudHearts=0;
+  for(let y=0;y<7;y++)for(let x=0;x<5;x++)if(glyph[y][x]==='1'){ctx.fillStyle=(x+y)%4===0?WHITE[5]:PINK[4+(x+y)%3];ctx.globalAlpha=alpha*(.82+.18*Math.sin(sceneTime*1.2+x+y));ctx.fillText('♥',cloudLeft+x*heartSize,cloudTop+y*heartSize);cloudHearts++}
+  ctx.globalAlpha=1;cloud.style.opacity='0';
+  scene.dataset.eCloudHearts=String(cloudHearts);scene.dataset.eCloudBounds=JSON.stringify({x:cloudLeft,y:cloudTop,width:cloudWidth,height:cloudHeight});scene.dataset.flowerTop=String(flowerTop);
+  scene.dataset.bloomComplete=String(progress>=.999);scene.dataset.pixelBouquet='ascii';scene.dataset.letter='E';scene.dataset.flowerCount=String(model.flowers.length);scene.dataset.pointCount=String(model.points.length);
+  if(progress>.62)controls.classList.add('is-blooming');
+}
+function tick(now){
+  if(!active)return;raf=requestAnimationFrame(tick);if(document.hidden)return;
+  if(reduceMotion.matches){draw();return}if(now-lastPaint<1000/24)return;
+  const dt=Math.min(.07,(now-(lastTick||now))/1000);lastTick=now;lastPaint=now;sceneTime+=dt;draw();
+  if(now-startTime>=2700){/* Keep rotating at a smartphone-friendly frame rate. */}
+}
+function bloom(){clearTimeout(bloomTimer);startTime=performance.now();sceneTime=0;lastTick=0;scene.dataset.bloomComplete='false';controls.classList.remove('is-blooming');cloud.style.opacity='0';active=true;cancelAnimationFrame(raf);if(reduceMotion.matches)draw();else raf=requestAnimationFrame(tick);bloomTimer=setTimeout(celebration,reduceMotion.matches?30:3100)}
+function heartElement(x,y){
+  const rect=stage.getBoundingClientRect(),heart=document.createElement('span'),angle=random()*Math.PI*2,distance=40+random()*105,colors=['#ff9abb','#ffd0da','#f178a4','#ffad9f'];heart.className='burst-heart';heart.style.left=`${x}px`;heart.style.top=`${y}px`;heart.style.setProperty('--tx',`${Math.cos(angle)*distance}px`);heart.style.setProperty('--ty',`${Math.sin(angle)*distance-35}px`);heart.style.setProperty('--size',`${12+random()*18}px`);heart.style.setProperty('--scale',`${.6+random()*.6}`);heart.style.setProperty('--rotation',`${-40+random()*80}deg`);heart.style.setProperty('--delay',`${random()*.1}s`);heart.style.setProperty('--color',colors[Math.floor(random()*colors.length)]);heart.innerHTML='<svg viewBox="-24 -31 48 45"><use href="#heartShape"/></svg>';layer.append(heart);particleTimers.push(setTimeout(()=>heart.remove(),1650))
+}
+function celebration(){if(reduceMotion.matches||document.hidden)return;const rect=stage.getBoundingClientRect();for(let i=0;i<16;i++)heartElement(rect.width*(.3+random()*.4),rect.height*(.28+random()*.3))}
+stage.addEventListener('pointerdown',event=>{if(reduceMotion.matches||document.hidden||(event.pointerType==='mouse'&&event.button!==0))return;const rect=stage.getBoundingClientRect();for(let i=0;i<11;i++)heartElement(event.clientX-rect.left,event.clientY-rect.top)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active&&!reduceMotion.matches){lastTick=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}});
+reduceMotion.addEventListener('change',()=>{layer.replaceChildren();if(reduceMotion.matches){cancelAnimationFrame(raf);draw()}else if(active)raf=requestAnimationFrame(tick)});
+document.getElementById('replay').addEventListener('click',()=>{particleTimers.forEach(clearTimeout);particleTimers=[];layer.replaceChildren();document.getElementById('announcement').textContent='Piksel Buket yeniden açıyor.';bloom()});
+document.getElementById('start').addEventListener('click',()=>{document.getElementById('welcome').hidden=true;musicVideo.classList.add('needs-player');bloom();requestMusic()});
+// Keep the already tested music integration; no copyrighted audio is bundled.
+const musicVideo=document.getElementById('music-video'),musicToggle=document.getElementById('music-toggle'),musicLabel=document.getElementById('music-label');
+let musicPlayer,musicReady=false,musicRequested=false,musicPlaying=false,musicPauseTimer;
+function setMusicState(playing){musicPlaying=playing;musicToggle.setAttribute('aria-pressed',String(playing));musicToggle.setAttribute('aria-label',playing?'Müziği durdur':'Join Me in Death şarkısını başlat');musicLabel.textContent=playing?'Müziği durdur':'Müziği aç'}
+function requestMusic(){musicRequested=true;clearTimeout(musicPauseTimer);if(!musicReady||!musicPlayer){musicLabel.textContent='Yükleniyor…';return}musicPlayer.setVolume(35);musicPlayer.setPlaybackRate(0.75);musicPlayer.unMute();musicPlayer.playVideo();musicVideo.classList.add('needs-player');musicLabel.textContent='Başlatılıyor…'}
+function toggleMusic(){if(!musicPlayer||!musicReady)return;if(musicPlaying){musicRequested=false;musicPlayer.pauseVideo();setMusicState(false)}else requestMusic()}
+function initializeMusic(){musicPlayer=new YT.Player('music-embed',{videoId:'DanMZQ8uF1I',playerVars:{playsinline:1,autoplay:1,mute:1,origin:location.origin},events:{onReady:()=>{musicVideo.dataset.playerState='ready';musicVideo.dataset.trackId='DanMZQ8uF1I';musicPlayer.setPlaybackRate(0.75);musicVideo.dataset.playbackRate=String(musicPlayer.getPlaybackRate());musicReady=true;musicToggle.disabled=false;if(musicRequested)requestMusic();else setMusicState(false)},onStateChange:event=>{if(event.data===YT.PlayerState.PLAYING){musicVideo.dataset.playerState='playing';musicVideo.dataset.playbackRate=String(musicPlayer.getPlaybackRate());musicVideo.classList.remove('needs-player');setMusicState(true)}else if(event.data===YT.PlayerState.PAUSED){musicVideo.dataset.playerState='paused';setMusicState(false)}else if(event.data===YT.PlayerState.UNSTARTED){musicVideo.dataset.playerState='ready'}},onError:event=>{musicVideo.dataset.playerState='error';musicVideo.dataset.playerError=String(event.data);musicReady=false;musicToggle.disabled=false;musicLabel.textContent='YouTube’da aç';musicVideo.classList.add('needs-player')}}})}
+window.onYouTubeIframeAPIReady=initializeMusic;
+musicToggle.addEventListener('click',()=>{if(!musicReady&&musicVideo.classList.contains('needs-player')){window.open('https://www.youtube.com/watch?v=DanMZQ8uF1I','_blank','noopener,noreferrer');return}if(!window.YT){musicLabel.textContent='Yükleniyor…';return}toggleMusic()});
+document.querySelector('.track-label a').addEventListener('click',()=>{if(musicReady&&musicPlaying){musicRequested=false;clearTimeout(musicPauseTimer);musicPauseTimer=setTimeout(()=>musicPlayer.pauseVideo(),1800)}});
+window.setTimeout(()=>{if(!musicReady){musicToggle.disabled=false;musicLabel.textContent='YouTube’da aç';if(musicRequested)musicVideo.classList.add('needs-player')}},12000);
+new ResizeObserver(resize).observe(stage);resize();
+})();
+</script>
+<script src="https://www.youtube.com/iframe_api" defer onerror="document.getElementById('music-toggle').disabled=false;document.getElementById('music-label').textContent='YouTube’da aç';document.getElementById('music-video').classList.add('needs-player')"></script>
 </body>
 </html>

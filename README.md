@@ -1,7 +1,8 @@
-# Çiçek sürprizi
+# Piksel çiçek sürprizi
 
-Bağımsız HTML5/SVG/CSS animasyonu. Harici animasyon kütüphanesi veya yazı tipi gerektirmez.
-Müzik, izin verilen bir YouTube oynatıcısından çalınır; ses dosyası bu depoda bulunmaz.
+Mobil Safari ve WebView2 için, güncel Chromium tarayıcılarıyla da uyumlu tek HTML sayfası.
+Karakter/ASCII tabanlı 3D nokta bulutu gül buketi, dönen animasyon, kalp efektleri ve kalplerden oluşan bağımsız E bulutu içerir.
 
-WebView2, mobil Safari ve güncel Chromium tarayıcıları için tasarlanmıştır.
-İlk kullanıcı dokunuşu animasyonu ve müziği başlatır; hareket azaltma tercihi desteklenir.
+Algoritmik temel için `ASCII-Bouquet-LICENSE.txt` dosyasına bakın.
+Müzik, izin verilen YouTube oynatıcısıyla çalınır ve oynatma hızı 0.75× olarak ayarlanır. Depoda ses dosyası veya referans fotoğraf bulunmaz.
+Kullanıcı dokunuşuyla buket ve müzik başlar; hareket azaltma tercihi desteklenir.
