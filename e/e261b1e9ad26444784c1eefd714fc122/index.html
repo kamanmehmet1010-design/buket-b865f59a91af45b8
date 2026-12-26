@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#150b1d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Senin için açan, kalplerle dolu küçük bir sürpriz.">
+  <title>E — Senin İçin</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff8fb4' d='M32 56C23 48 5 36 5 20 5 3 26-2 32 13 38-2 59 3 59 20 59 36 41 48 32 56Z'/%3E%3C/svg%3E">
+  <style>
+    :root { color-scheme: dark; --cream: #fff3ed; --pink: #ff9abb; }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: #150b1d; }
+    body {
+      margin: 0;
+      min-width: 280px;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow-x: hidden;
+      color: var(--cream);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(130, 48, 91, .25), transparent 58%),
+        radial-gradient(ellipse at 8% 100%, rgba(61, 73, 74, .18), transparent 42%),
+        linear-gradient(160deg, #0e0c19 0%, #1c0d21 55%, #150b1d 100%);
+      -webkit-tap-highlight-color: transparent;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .15;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.4' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+    }
+    .experience {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: max(28px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+    }
+    .intro { position: relative; z-index: 3; width: 100%; text-align: center; pointer-events: none; }
+    .eyebrow {
+      margin: 0 0 9px;
+      color: #d9a5b9;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 8vw, 44px);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.15;
+      letter-spacing: -.035em;
+    }
+    .intro .detail { margin: 9px 0 0; color: #bda6b7; font-size: 12px; letter-spacing: .035em; }
+    .stage {
+      position: relative;
+      width: min(100%, 490px);
+      height: min(66svh, 630px);
+      min-height: 370px;
+      margin: -4px auto -8px;
+      touch-action: manipulation;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .scene { display: block; width: 100%; height: 100%; overflow: visible; }
+    .star {
+      position: absolute;
+      z-index: -1;
+      width: var(--size, 2px);
+      height: var(--size, 2px);
+      border-radius: 50%;
+      background: #ffe0cf;
+      opacity: .3;
+      box-shadow: 0 0 7px rgba(255, 200, 207, .4);
+      animation: twinkle var(--duration, 4s) var(--delay, 0s) ease-in-out infinite;
+      pointer-events: none;
+    }
+    .halo {
+      position: absolute;
+      left: 50%;
+      top: 44%;
+      width: min(92vw, 450px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(255, 99, 155, .11), transparent 65%);
+      pointer-events: none;
+    }
+    .stem-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .leaf { opacity: 0; transform-box: fill-box; transform-origin: var(--origin, 100% 100%); }
+    .petal-grow {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+    }
+    .flower-center { opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .heart-arrive { opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .heart-float { transform-box: fill-box; transform-origin: center; }
+    .heart-cloud { filter: drop-shadow(0 0 8px rgba(255, 102, 161, .3)); }
+    .heart-tone-1 { fill: url(#heartPink); }
+    .heart-tone-2 { fill: url(#heartCoral); }
+    .heart-tone-3 { fill: #ffd4df; }
+    .blossom-sway { transform-origin: 250px 292px; }
+    .replay-delay { opacity: 0; }
+    .is-blooming .stem-line { animation: grow-stem 1.7s .2s cubic-bezier(.35, .1, .3, 1) forwards; }
+    .is-blooming .leaf-left { animation: leaf-open 1.15s 1.2s cubic-bezier(.16, 1, .3, 1) forwards; }
+    .is-blooming .leaf-right { animation: leaf-open 1.15s 1.55s cubic-bezier(.16, 1, .3, 1) forwards; }
+    .is-blooming .leaf-small { animation: leaf-open .9s 1.75s cubic-bezier(.16, 1, .3, 1) forwards; }
+    .is-blooming .petal-grow {
+      animation: petal-open 1.5s var(--petal-delay, 1.3s) cubic-bezier(.16, 1, .3, 1) forwards;
+    }
+    .is-blooming .inner-ring .petal-grow { animation-delay: var(--inner-petal-delay, 1.65s); }
+    .is-blooming .flower-center { animation: center-open 1.15s 2.35s cubic-bezier(.34, 1.56, .64, 1) forwards; }
+    .is-blooming .heart-arrive { animation: heart-arrive .85s var(--heart-delay, 2.25s) cubic-bezier(.16, 1, .3, 1) forwards; }
+    .is-blooming .heart-float { animation: heart-float var(--duration, 4s) var(--float-delay, 3.05s) ease-in-out infinite; }
+    .is-blooming .blossom-sway { animation: sway 6s 4.2s ease-in-out infinite; }
+    .is-blooming .replay-delay, .replay-delay.is-blooming { animation: soft-appear 1.1s 2.7s ease-out forwards; }
+    .controls { position: relative; z-index: 4; text-align: center; padding-bottom: 2px; }
+    .replay {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 11px 21px;
+      border: 1px solid rgba(255, 185, 204, .22);
+      border-radius: 99px;
+      color: #f4d6df;
+      background: rgba(255, 216, 229, .045);
+      font: inherit;
+      font-size: 12px;
+      letter-spacing: .04em;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background .2s, border-color .2s, transform .2s;
+    }
+    .replay svg { width: 14px; height: 14px; fill: #eaa0bb; }
+    .replay:hover { background: rgba(255, 216, 229, .1); border-color: rgba(255, 185, 204, .4); }
+    .replay:active { transform: scale(.97); }
+    .replay:focus-visible { outline: 2px solid #ffb0ca; outline-offset: 4px; }
+    .hint { margin: 11px 0 0; color: #8f798b; font-size: 10px; letter-spacing: .055em; }
+    .control-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .music-toggle { gap: 7px; padding-inline: 15px; }
+    .music-toggle:disabled { opacity: .45; cursor: default; }
+    .music-toggle svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .music-toggle[aria-pressed="true"] { color: #ffb6ce; background: rgba(255, 159, 193, .09); }
+    .track-label { margin: 9px 0 0; font-size: 9px; letter-spacing: .06em; }
+    .track-label a { color: #aa849c; text-decoration: none; }
+    .track-label a:hover, .track-label a:focus-visible { color: #efb5cc; text-decoration: underline; }
+    .music-video { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .music-video.needs-player { width: min(280px, calc(100vw - 32px)); height: auto; aspect-ratio: 16 / 9; clip-path: none; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 15; transform: translateX(-50%); border: 1px solid #684153; border-radius: 10px; background: #150b1d; }
+    .music-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+    [hidden] { display: none !important; }
+    .welcome {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      padding: max(28px, env(safe-area-inset-top)) 24px max(28px, env(safe-area-inset-bottom));
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 37%, #38192d 0%, #150b1d 60%, #0e0c19 100%);
+    }
+    .welcome-content { animation: welcome-float 5s ease-in-out infinite; }
+    .welcome-heart { display: block; width: 65px; height: 65px; margin: 0 auto 24px; color: #ed84ac; filter: drop-shadow(0 0 22px rgba(245, 107, 167, .18)); }
+    .welcome .eyebrow { margin-bottom: 14px; }
+    .welcome h2 { margin: 0; font: italic 400 45px/1.1 Georgia, "Times New Roman", serif; letter-spacing: -.035em; }
+    .welcome-copy { margin: 17px 0 28px; color: #bba1b1; font-size: 13px; line-height: 1.85; }
+    .start-button { min-width: 190px; min-height: 49px; border: 1px solid #aa577c; border-radius: 99px; color: #fff0f4; background: #9e466e; font: 500 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .08em; padding: 13px 24px; cursor: pointer; box-shadow: 0 7px 30px rgba(217, 93, 149, .12); transition: transform .2s, background .2s; }
+    .start-button:hover { background: #b15d84; }
+    .start-button:active { transform: scale(.97); }
+    .start-button:focus-visible { outline: 2px solid #ffb0ca; outline-offset: 5px; }
+    .audio-note { margin: 15px 0 0; color: #927184; font-size: 10px; letter-spacing: .04em; }
+    #burst-layer { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+    .burst-heart {
+      position: absolute;
+      width: var(--size, 20px);
+      height: var(--size, 20px);
+      color: var(--color, #ff99bb);
+      filter: drop-shadow(0 0 5px rgba(255, 111, 162, .4));
+      animation: burst 1.45s var(--delay, 0s) cubic-bezier(.15, .55, .35, 1) forwards;
+    }
+    .burst-heart svg { display: block; width: 100%; height: 100%; overflow: visible; fill: currentColor; }
+    .is-paused *, .is-paused *::before, .is-paused *::after { animation-play-state: paused !important; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    @keyframes grow-stem { to { stroke-dashoffset: 0; } }
+    @keyframes leaf-open {
+      from { opacity: 0; transform: scale(0) rotate(-12deg); }
+      to { opacity: 1; transform: scale(1) rotate(0); }
+    }
+    @keyframes petal-open {
+      0% { opacity: 0; transform: scale(0) rotate(-13deg); }
+      35% { opacity: 1; }
+      100% { opacity: 1; transform: scale(1) rotate(0); }
+    }
+    @keyframes center-open {
+      from { opacity: 0; transform: scale(0) rotate(-20deg); }
+      to { opacity: 1; transform: scale(1) rotate(0); }
+    }
+    @keyframes heart-arrive {
+      from { opacity: 0; transform: translateY(18px) scale(0); }
+      to { opacity: 1; transform: translateY(0) scale(var(--scale, 1)); }
+    }
+    @keyframes heart-float {
+      0%, 100% { transform: translate(0, 0) rotate(-5deg); }
+      50% { transform: translate(var(--drift, 6px), -10px) rotate(6deg); }
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-1deg); }
+      50% { transform: rotate(1deg); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: .13; transform: scale(.75); }
+      50% { opacity: .65; transform: scale(1.25); }
+    }
+    @keyframes soft-appear { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes welcome-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes burst {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(.15) rotate(0deg); }
+      15% { opacity: 1; }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(var(--scale, 1)) rotate(var(--rotation)); }
+    }
+    @media (max-height: 670px) {
+      .experience { padding-top: max(20px, env(safe-area-inset-top)); }
+      .eyebrow { margin-bottom: 5px; }
+      h1 { font-size: 30px; }
+      .intro .detail { margin-top: 5px; }
+      .stage { min-height: 350px; height: 64svh; }
+      .hint { margin-top: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .is-blooming .stem-line,
+      .is-blooming .leaf,
+      .is-blooming .petal-grow,
+      .is-blooming .flower-center,
+      .is-blooming .heart-arrive,
+      .replay-delay.is-blooming { animation-delay: 0s; animation-duration: .01ms; }
+      .star, .is-blooming .heart-float, .is-blooming .blossom-sway, .welcome-content { animation: none; }
+      .heart-arrive { opacity: 1; transform: none; }
+      .start-button { transition: none; }
+      .replay { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="experience">
+    <div class="halo" aria-hidden="true"></div>
+    <header class="intro">
+      <p class="eyebrow">✦ &nbsp; Senin için &nbsp; ✦</p>
+      <h1>Bir çiçekten fazlası.</h1>
+      <p class="detail">Kalbimin en güzel yerinde, hep sen.</p>
+    </header>
+
+    <div class="stage" id="stage">
+      <svg class="scene" id="scene" viewBox="0 0 500 660" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scene-title scene-description">
+        <title id="scene-title">E harfiyle açan pembe çiçek</title>
+        <desc id="scene-description">Pembe bir çiçeğin ortasında E harfi, üzerinde yüzen kalplerden oluşan bir bulut. Ekrana dokununca yeni kalpler çıkar.</desc>
+        <defs>
+          <linearGradient id="stemGradient" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#335b4b"/>
+            <stop offset=".5" stop-color="#689079"/>
+            <stop offset="1" stop-color="#9baa83"/>
+          </linearGradient>
+          <linearGradient id="leafGradient" x1="0" y1=".5" x2="1" y2=".5">
+            <stop offset="0" stop-color="#253f38"/>
+            <stop offset=".55" stop-color="#557760"/>
+            <stop offset="1" stop-color="#8eaa88"/>
+          </linearGradient>
+          <linearGradient id="leafGradientRight" x1="1" y1=".5" x2="0" y2=".5">
+            <stop offset="0" stop-color="#253f38"/>
+            <stop offset=".55" stop-color="#557760"/>
+            <stop offset="1" stop-color="#8eaa88"/>
+          </linearGradient>
+          <radialGradient id="petalGradient" cx=".52" cy=".12" r=".9">
+            <stop offset="0" stop-color="#ffd0df"/>
+            <stop offset=".3" stop-color="#f79bbb"/>
+            <stop offset=".72" stop-color="#d85e8c"/>
+            <stop offset="1" stop-color="#92385f"/>
+          </radialGradient>
+          <radialGradient id="innerPetalGradient" cx=".5" cy=".15" r=".9">
+            <stop offset="0" stop-color="#ffc2d7"/>
+            <stop offset=".45" stop-color="#f47ca7"/>
+            <stop offset="1" stop-color="#a93b6b"/>
+          </radialGradient>
+          <radialGradient id="centerGradient" cx=".4" cy=".3" r=".8">
+            <stop offset="0" stop-color="#ffdeb0"/>
+            <stop offset=".6" stop-color="#eeb879"/>
+            <stop offset="1" stop-color="#b67756"/>
+          </radialGradient>
+          <linearGradient id="heartPink" x1="0" y1="0" x2=".8" y2="1">
+            <stop offset="0" stop-color="#ffd1df"/>
+            <stop offset=".45" stop-color="#ff91b7"/>
+            <stop offset="1" stop-color="#d75088"/>
+          </linearGradient>
+          <linearGradient id="heartCoral" x1="0" y1="0" x2=".8" y2="1">
+            <stop offset="0" stop-color="#ffcdc6"/>
+            <stop offset=".6" stop-color="#f78fa6"/>
+            <stop offset="1" stop-color="#cb5c85"/>
+          </linearGradient>
+          <radialGradient id="cloudGlow">
+            <stop offset="0" stop-color="#ed7faa" stop-opacity=".17"/>
+            <stop offset="1" stop-color="#ed7faa" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="groundGlow">
+            <stop offset="0" stop-color="#a7819a" stop-opacity=".18"/>
+            <stop offset="1" stop-color="#a7819a" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="flowerGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feDropShadow dx="0" dy="0" stdDeviation="13" flood-color="#e65d99" flood-opacity=".15"/>
+          </filter>
+          <filter id="letterShadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="2" stdDeviation="1.4" flood-color="#fff2d7" flood-opacity=".28"/>
+          </filter>
+          <path id="heartShape" d="M0 10C-5 6-20-2-20-13-20-25-5-30 0-17 5-30 20-25 20-13 20-2 5 6 0 10Z"/>
+          <path id="petalShape" d="M0 0C-57-22-76-70-39-110-21-129 21-129 39-110 76-70 57-22 0 0Z"/>
+          <path id="petalVein" d="M0-12C-4-46-2-75 0-105" fill="none" stroke="#ffd0e0" stroke-opacity=".17" stroke-width="1.4" stroke-linecap="round"/>
+        </defs>
+
+        <ellipse cx="250" cy="633" rx="136" ry="19" fill="url(#groundGlow)"/>
+        <g fill="none" stroke-linecap="round">
+          <path class="stem-line" pathLength="1" d="M250 625C260 554 227 476 246 405 254 364 251 328 250 292" stroke="url(#stemGradient)" stroke-width="8"/>
+          <path class="stem-line" pathLength="1" d="M252 620C262 549 231 474 249 409 257 363 253 324 252 292" stroke="#b9caa0" stroke-opacity=".28" stroke-width="1.4"/>
+        </g>
+
+        <g class="leaf leaf-left" style="--origin: 100% 100%">
+          <path d="M243 493C195 481 154 446 153 397 203 390 241 432 243 493Z" fill="url(#leafGradient)"/>
+          <path d="M238 482C217 451 188 426 164 407M222 460L211 430M204 442L182 437" fill="none" stroke="#adc0a0" stroke-width="1.4" stroke-opacity=".35" stroke-linecap="round"/>
+        </g>
+        <g class="leaf leaf-right" style="--origin: 0% 100%">
+          <path d="M250 551C262 494 305 459 353 469 341 520 302 550 250 551Z" fill="url(#leafGradientRight)"/>
+          <path d="M261 539C286 510 312 489 342 478M284 514L290 488M309 494L326 497" fill="none" stroke="#b0c29b" stroke-width="1.4" stroke-opacity=".32" stroke-linecap="round"/>
+        </g>
+        <g class="leaf leaf-small" style="--origin: 100% 100%">
+          <path d="M244 420C218 413 198 392 199 366 226 367 245 391 244 420Z" fill="url(#leafGradient)" opacity=".9"/>
+          <path d="M239 413L206 376" stroke="#b3c99d" stroke-opacity=".25" stroke-width="1"/>
+        </g>
+
+        <g class="blossom-sway">
+          <g transform="translate(250 292)" filter="url(#flowerGlow)">
+            <g class="outer-ring">
+              <g transform="rotate(0)"><g class="petal-grow" style="--i:0"><use href="#petalShape" fill="url(#petalGradient)"/><use href="#petalVein"/></g></g>
+              <g transform="rotate(45)"><g class="petal-grow" style="--i:1"><use href="#petalShape" fill="url(#petalGradient)"/><use href="#petalVein"/></g></g>
+              <g transform="rotate(90)"><g class="petal-grow" style="--i:2"><use href="#petalShape" fill="url(#petalGradient)"/><use href="#petalVein"/></g></g>
+              <g transform="rotate(135)"><g class="petal-grow" style="--i:3"><use href="#petalShape" fill="url(#petalGradient)"/><use href="#petalVein"/></g></g>
+              <g transform="rotate(180)"><g class="petal-grow" style="--i:4"><use href="#petalShape" fill="url(#petalGradient)"/><use href="#petalVein"/></g></g>
+              <g transform="rotate(225)"><g class="petal-grow" style="--i:5"><use href="#petalShape" fill="url(#petalGradient)"/><use href="#petalVein"/></g></g>
+              <g transform="rotate(270)"><g class="petal-grow" style="--i:6"><use href="#petalShape" fill="url(#petalGradient)"/><use href="#petalVein"/></g></g>
+              <g transform="rotate(315)"><g class="petal-grow" style="--i:7"><use href="#petalShape" fill="url(#petalGradient)"/><use href="#petalVein"/></g></g>
+            </g>
+            <g class="inner-ring" transform="rotate(22.5) scale(.74)">
+              <g transform="rotate(0)"><g class="petal-grow" style="--i:0"><use href="#petalShape" fill="url(#innerPetalGradient)"/><use href="#petalVein"/></g></g>
+              <g transform="rotate(45)"><g class="petal-grow" style="--i:1"><use href="#petalShape" fill="url(#innerPetalGradient)"/><use href="#petalVein"/></g></g>
+              <g transform="rotate(90)"><g class="petal-grow" style="--i:2"><use href="#petalShape" fill="url(#innerPetalGradient)"/><use href="#petalVein"/></g></g>
+              <g transform="rotate(135)"><g class="petal-grow" style="--i:3"><use href="#petalShape" fill="url(#innerPetalGradient)"/><use href="#petalVein"/></g></g>
+              <g transform="rotate(180)"><g class="petal-grow" style="--i:4"><use href="#petalShape" fill="url(#innerPetalGradient)"/><use href="#petalVein"/></g></g>
+              <g transform="rotate(225)"><g class="petal-grow" style="--i:5"><use href="#petalShape" fill="url(#innerPetalGradient)"/><use href="#petalVein"/></g></g>
+              <g transform="rotate(270)"><g class="petal-grow" style="--i:6"><use href="#petalShape" fill="url(#innerPetalGradient)"/><use href="#petalVein"/></g></g>
+              <g transform="rotate(315)"><g class="petal-grow" style="--i:7"><use href="#petalShape" fill="url(#innerPetalGradient)"/><use href="#petalVein"/></g></g>
+            </g>
+          </g>
+          <g class="flower-center">
+            <circle cx="250" cy="292" r="51" fill="#9a4767" opacity=".45"/>
+            <circle cx="250" cy="292" r="47" fill="url(#centerGradient)"/>
+            <circle cx="250" cy="292" r="40" fill="none" stroke="#fff0c8" stroke-opacity=".32" stroke-width="1"/>
+            <circle cx="250" cy="292" r="44" fill="none" stroke="#ffe4b3" stroke-opacity=".6" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
+            <text x="250" y="313" text-anchor="middle" fill="#71404a" font-family="Georgia, 'Times New Roman', serif" font-size="66" font-weight="400" filter="url(#letterShadow)">E</text>
+          </g>
+        </g>
+
+        <g class="heart-cloud" aria-hidden="true">
+          <ellipse cx="250" cy="89" rx="167" ry="83" fill="url(#cloudGlow)"/>
+          <g transform="translate(250 55)"><g class="heart-arrive" style="--i:0;--scale:1.02"><g class="heart-float" style="--i:0;--duration:4.4s;--drift:7px"><use href="#heartShape" class="heart-tone-1"/></g></g></g>
+          <g transform="translate(210 77)"><g class="heart-arrive" style="--i:1;--scale:.68;--duration:3.7s"><g class="heart-float" style="--i:1;--duration:3.7s;--drift:-9px"><use href="#heartShape" class="heart-tone-2"/></g></g></g>
+          <g transform="translate(293 76)"><g class="heart-arrive" style="--i:2;--scale:.76"><g class="heart-float" style="--i:2;--duration:4.9s;--drift:8px"><use href="#heartShape" class="heart-tone-1"/></g></g></g>
+          <g transform="translate(171 108)"><g class="heart-arrive" style="--i:3;--scale:.57"><g class="heart-float" style="--i:3;--duration:4.2s;--drift:-6px"><use href="#heartShape" class="heart-tone-3"/></g></g></g>
+          <g transform="translate(334 108)"><g class="heart-arrive" style="--i:4;--scale:.54"><g class="heart-float" style="--i:4;--duration:3.9s;--drift:9px"><use href="#heartShape" class="heart-tone-2"/></g></g></g>
+          <g transform="translate(126 135)"><g class="heart-arrive" style="--i:5;--scale:.38"><g class="heart-float" style="--i:5;--duration:4.5s;--drift:-8px"><use href="#heartShape" class="heart-tone-1"/></g></g></g>
+          <g transform="translate(378 140)"><g class="heart-arrive" style="--i:6;--scale:.44"><g class="heart-float" style="--i:6;--duration:5.2s;--drift:7px"><use href="#heartShape" class="heart-tone-3"/></g></g></g>
+          <g transform="translate(147 75)"><g class="heart-arrive" style="--i:7;--scale:.3"><g class="heart-float" style="--i:7;--duration:4s;--drift:-6px"><use href="#heartShape" class="heart-tone-2"/></g></g></g>
+          <g transform="translate(355 77)"><g class="heart-arrive" style="--i:8;--scale:.33"><g class="heart-float" style="--i:8;--duration:5s;--drift:6px"><use href="#heartShape" class="heart-tone-1"/></g></g></g>
+          <g transform="translate(245 120)"><g class="heart-arrive" style="--i:9;--scale:.48"><g class="heart-float" style="--i:9;--duration:4.7s;--drift:-7px"><use href="#heartShape" class="heart-tone-2"/></g></g></g>
+          <g transform="translate(195 143)"><g class="heart-arrive" style="--i:10;--scale:.36"><g class="heart-float" style="--i:10;--duration:4.3s;--drift:8px"><use href="#heartShape" class="heart-tone-1"/></g></g></g>
+          <g transform="translate(311 143)"><g class="heart-arrive" style="--i:11;--scale:.39"><g class="heart-float" style="--i:11;--duration:3.8s;--drift:-7px"><use href="#heartShape" class="heart-tone-3"/></g></g></g>
+        </g>
+      </svg>
+      <div id="burst-layer" aria-hidden="true"></div>
+    </div>
+
+    <footer class="controls replay-delay" id="controls">
+      <div class="control-buttons">
+        <button class="replay" id="replay" type="button" aria-label="Çiçek açma animasyonunu yeniden başlat">
+          <svg viewBox="-24 -32 48 48" aria-hidden="true"><use href="#heartShape"/></svg>
+          Tekrar açtır
+        </button>
+        <button class="replay music-toggle" id="music-toggle" type="button" aria-label="Join Me in Death şarkısını başlat" aria-pressed="false" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12M9 9l11-2M9 18c0 2-2 3-4 3s-3-1-3-2 2-3 4-3c1 0 2 .2 3 1Zm11-2c0 2-2 3-4 3s-3-1-3-2 2-3 4-3c1 0 2 .2 3 1Z"/></svg>
+          <span id="music-label">Müzik</span>
+        </button>
+      </div>
+      <p class="hint">Kalp çıkarmak için çiçeğe dokun</p>
+      <p class="track-label"><a href="https://www.youtube.com/watch?v=IK3nKs0KWq8" target="_blank" rel="noopener noreferrer">♫ &nbsp; HIM · Join Me in Death</a></p>
+    </footer>
+    <div class="music-video" id="music-video">
+      <div id="music-player"></div>
+    </div>
+    <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+      <div class="welcome-content">
+        <svg class="welcome-heart" viewBox="-24 -32 48 48" aria-hidden="true"><use href="#heartShape" fill="currentColor"/></svg>
+        <p class="eyebrow">✦ &nbsp; Küçük bir sürpriz &nbsp; ✦</p>
+        <h2 id="welcome-title">Senin için.</h2>
+        <p class="welcome-copy">Bir çiçek, birkaç kalp<br>ve bize bir şarkı.</p>
+        <button class="start-button" id="start" type="button">Çiçeği aç &nbsp; ♥</button>
+        <p class="audio-note">Müzik için sesini açmayı unutma</p>
+      </div>
+    </section>
+    <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+      const scene = document.getElementById('scene');
+      const controls = document.getElementById('controls');
+      const stage = document.getElementById('stage');
+      const layer = document.getElementById('burst-layer');
+      const replay = document.getElementById('replay');
+      const announcement = document.getElementById('announcement');
+      const start = document.getElementById('start');
+      const welcome = document.getElementById('welcome');
+      const musicToggle = document.getElementById('music-toggle');
+      const musicLabel = document.getElementById('music-label');
+      const musicVideo = document.getElementById('music-video');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let musicPlayer;
+      let musicReady = false;
+      let musicRequested = false;
+      let musicPauseTimer;
+      let musicStartTimer;
+      let seed = 73421;
+      let bloomTimer;
+      let cleanupTimers = [];
+
+      // Seeded randomness keeps the composition stable on every visit.
+      function random() {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      }
+
+      function makeStars() {
+        const fragment = document.createDocumentFragment();
+        for (let i = 0; i < 34; i += 1) {
+          const star = document.createElement('span');
+          star.className = 'star';
+          star.setAttribute('aria-hidden', 'true');
+          star.style.left = `${Math.round(random() * 96)}%`;
+          star.style.top = `${Math.round(random() * 86)}%`;
+          star.style.setProperty('--size', `${random() > .84 ? 3 : 2}px`);
+          star.style.setProperty('--duration', `${(3 + random() * 4).toFixed(2)}s`);
+          star.style.setProperty('--delay', `${(-random() * 5).toFixed(2)}s`);
+          fragment.appendChild(star);
+        }
+        stage.prepend(fragment);
+      }
+
+      function bloom() {
+        window.clearTimeout(bloomTimer);
+        scene.classList.remove('is-blooming');
+        controls.classList.remove('is-blooming');
+        // Restart CSS animations without reloading or making a network request.
+        void scene.getBoundingClientRect();
+        scene.classList.add('is-blooming');
+        controls.classList.add('is-blooming');
+        bloomTimer = window.setTimeout(() => {
+          celebration();
+        }, reduceMotion.matches ? 50 : 3400);
+      }
+
+      function heartElement(x, y, burst = true) {
+        const heart = document.createElement('span');
+        const angle = random() * Math.PI * 2;
+        const distance = burst ? 38 + random() * 105 : 45 + random() * 115;
+        const colors = ['#ff9abb', '#ffd0da', '#f178a4', '#ffad9f'];
+        heart.className = 'burst-heart';
+        heart.style.left = `${x}px`;
+        heart.style.top = `${y}px`;
+        heart.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+        heart.style.setProperty('--ty', `${Math.sin(angle) * distance - 35}px`);
+        heart.style.setProperty('--size', `${12 + random() * 19}px`);
+        heart.style.setProperty('--scale', `${.55 + random() * .65}`);
+        heart.style.setProperty('--rotation', `${-45 + random() * 90}deg`);
+        heart.style.setProperty('--delay', `${random() * .12}s`);
+        heart.style.setProperty('--color', colors[Math.floor(random() * colors.length)]);
+        heart.innerHTML = `<svg viewBox="-24 -31 48 45"><path d="${heartPath}"/></svg>`;
+        layer.appendChild(heart);
+        const timer = window.setTimeout(() => heart.remove(), 1700);
+        cleanupTimers.push(timer);
+      }
+
+      function burstAt(event) {
+        if (reduceMotion.matches || document.hidden) return;
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        const rect = stage.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        for (let i = 0; i < 11; i += 1) heartElement(x, y);
+      }
+
+      function celebration() {
+        if (reduceMotion.matches || document.hidden) return;
+        const rect = stage.getBoundingClientRect();
+        for (let i = 0; i < 20; i += 1) {
+          const x = rect.width * (.3 + random() * .4);
+          const y = rect.height * (.25 + random() * .3);
+          heartElement(x, y, false);
+        }
+      }
+
+      function setMusicState(playing) {
+        musicToggle.setAttribute('aria-pressed', String(playing));
+        musicToggle.setAttribute('aria-label', playing ? 'Müziği durdur' : 'Join Me in Death şarkısını başlat');
+        musicLabel.textContent = playing ? 'Müziği durdur' : 'Müziği aç';
+      }
+
+      function requestMusic() {
+        musicRequested = true;
+        window.clearTimeout(musicPauseTimer);
+        window.clearTimeout(musicStartTimer);
+        if (!musicReady) {
+          musicLabel.textContent = 'Yükleniyor…';
+          return;
+        }
+        musicPlayer.setVolume(35);
+        musicPlayer.unMute();
+        musicPlayer.playVideo();
+        musicVideo.classList.remove('needs-player');
+        musicLabel.textContent = 'Başlatılıyor…';
+        musicStartTimer = window.setTimeout(() => {
+          if (musicPlayer.getPlayerState() !== 1 && musicPlayer.getPlayerState() !== 3) {
+            musicLabel.textContent = 'Müziği aç';
+            musicVideo.classList.add('needs-player');
+          }
+        }, 2400);
+      }
+
+      function toggleMusic() {
+        if (!musicPlayer || !musicReady) return;
+        if (musicPlayer.getPlayerState() === 1) {
+          musicRequested = false;
+          musicPlayer.pauseVideo();
+        } else {
+          requestMusic();
+        }
+      }
+
+      // Official HIM recording on YouTube; no copyrighted audio is bundled.
+      window.onYouTubeIframeAPIReady = () => {
+        musicPlayer = new YT.Player('music-player', {
+          host: 'https://www.youtube.com',
+          videoId: 'IK3nKs0KWq8',
+          playerVars: { playsinline: 1, rel: 0, loop: 1, playlist: 'IK3nKs0KWq8', origin: window.location.origin },
+          events: {
+            onReady: () => {
+              musicReady = true;
+              musicToggle.disabled = false;
+              if (musicRequested) requestMusic();
+              else setMusicState(false);
+            },
+            onStateChange: event => {
+              musicVideo.dataset.playerState = String(event.data);
+              setMusicState(event.data === YT.PlayerState.PLAYING);
+              if (event.data === YT.PlayerState.PLAYING) {
+                window.clearTimeout(musicStartTimer);
+                musicVideo.classList.remove('needs-player');
+              }
+            },
+            onError: event => {
+              musicVideo.dataset.playerError = String(event.data);
+              musicReady = false;
+              musicToggle.disabled = false;
+              musicLabel.textContent = 'Müziği aç';
+              musicVideo.classList.add('needs-player');
+            }
+          }
+        });
+      };
+
+      start.addEventListener('click', () => {
+        welcome.hidden = true;
+        announcement.textContent = 'Senin için çiçek açıyor.';
+        bloom();
+        requestMusic();
+      });
+      musicToggle.addEventListener('click', () => {
+        if (!musicReady && musicVideo.classList.contains('needs-player')) {
+          window.open('https://www.youtube.com/watch?v=IK3nKs0KWq8', '_blank', 'noopener,noreferrer');
+          return;
+        }
+        toggleMusic();
+      });
+      document.querySelector('.track-label a').addEventListener('click', () => {
+        if (musicReady && musicPlayer.getPlayerState() === 1) {
+          musicRequested = false;
+          window.clearTimeout(musicPauseTimer);
+          musicPauseTimer = window.setTimeout(() => musicPlayer.pauseVideo(), 1800);
+        }
+      });
+
+      // Each particle owns its SVG path, so it works offline and in older Safari.
+      const heartPath = 'M0 10C-5 6-20-2-20-13-20-25-5-30 0-17 5-30 20-25 20-13 20-2 5 6 0 10Z';
+      document.querySelectorAll('.replay use').forEach(use => {
+        use.parentElement.innerHTML = `<path d="${heartPath}"/>`;
+      });
+
+      replay.addEventListener('click', () => {
+        cleanupTimers.forEach(window.clearTimeout);
+        cleanupTimers = [];
+        layer.replaceChildren();
+        announcement.textContent = 'Çiçek yeniden açıyor.';
+        bloom();
+      });
+      stage.addEventListener('pointerdown', burstAt);
+      document.addEventListener('visibilitychange', () => {
+        document.body.classList.toggle('is-paused', document.hidden);
+      });
+      reduceMotion.addEventListener('change', () => {
+        if (reduceMotion.matches) {
+          layer.replaceChildren();
+          cleanupTimers.forEach(window.clearTimeout);
+          cleanupTimers = [];
+        }
+      });
+
+      makeStars();
+      document.querySelectorAll('.outer-ring .petal-grow').forEach((petal, index) => {
+        petal.style.setProperty('--petal-delay', `${1.3 + index * .1}s`);
+      });
+      document.querySelectorAll('.inner-ring .petal-grow').forEach((petal, index) => {
+        petal.style.setProperty('--inner-petal-delay', `${1.65 + index * .09}s`);
+      });
+      document.querySelectorAll('.heart-arrive').forEach((heart, index) => {
+        heart.style.setProperty('--heart-delay', `${2.25 + index * .09}s`);
+        heart.firstElementChild.style.setProperty('--float-delay', `${3.05 - index * .35}s`);
+      });
+    })();
+  </script>
+  <script src="https://www.youtube.com/iframe_api" async onerror="document.getElementById('music-toggle').disabled=false;document.getElementById('music-label').textContent='Videoyu aç';document.getElementById('music-video').classList.add('needs-player')"></script>
+</body>
+</html>
